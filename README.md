@@ -4,7 +4,7 @@ A Spring Boot web application for a car dealership network.
 Customers browse cars in different showrooms and book test drives;
 administrators manage showrooms, cars, drivers and approve test-drive requests.
 
-**GitHub:** `<add your repository link here>`
+**GitHub:** https://github.com/akimkaludaev0000-cpu/testDemo
 
 ---
 

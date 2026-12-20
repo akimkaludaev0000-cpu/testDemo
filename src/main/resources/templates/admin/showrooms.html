@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Showrooms')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main>
+    <div class="head-row">
+        <h1>Showrooms</h1>
+        <a class="btn" th:href="@{/admin/showrooms/new}">+ Add showroom</a>
+    </div>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>#</th><th>Name</th><th>Address</th><th>Actions</th></tr>
+            <tr th:each="s : ${showrooms}">
+                <td th:text="${s.id}">1</td>
+                <td th:text="${s.name}">Premium Motors</td>
+                <td th:text="${s.address}">Bishkek</td>
+                <td class="actions">
+                    <a class="btn small secondary" th:href="@{/admin/showrooms/{id}/edit(id=${s.id})}">Edit</a>
+                    <form th:action="@{/admin/showrooms/{id}/delete(id=${s.id})}" method="post"
+                          onsubmit="return confirm('Delete this showroom?')">
+                        <button class="btn small danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

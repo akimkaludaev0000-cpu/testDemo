@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Test drives')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main>
+    <h1>Test drives</h1>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>#</th><th>Driver</th><th>Phone</th><th>Car</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            <tr th:each="td : ${testDrives}">
+                <td th:text="${td.id}">1</td>
+                <td th:text="${td.driverName}">Timur</td>
+                <td th:text="${td.driverPhone}">+996...</td>
+                <td th:text="${td.carTitle}">BMW X5</td>
+                <td th:text="${td.driveDate}">2026-12-25</td>
+                <td><span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(td.status)}"
+                          th:text="${td.status}">PENDING</span></td>
+                <td class="actions">
+                    <th:block th:if="${td.status.name() == 'PENDING'}">
+                        <form th:action="@{/admin/test-drives/{id}/status(id=${td.id})}" method="post">
+                            <input type="hidden" name="status" value="APPROVED">
+                            <button class="btn small success" type="submit">Approve</button>
+                        </form>
+                        <form th:action="@{/admin/test-drives/{id}/status(id=${td.id})}" method="post">
+                            <input type="hidden" name="status" value="REJECTED">
+                            <button class="btn small danger" type="submit">Reject</button>
+                        </form>
+                    </th:block>
+                    <form th:if="${td.status.name() == 'APPROVED'}"
+                          th:action="@{/admin/test-drives/{id}/status(id=${td.id})}" method="post">
+                        <input type="hidden" name="status" value="COMPLETED">
+                        <button class="btn small" type="submit">Mark completed</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

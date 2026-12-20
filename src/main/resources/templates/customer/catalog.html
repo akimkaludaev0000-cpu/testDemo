@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Catalog')}"></head>
+<body>
+<header th:replace="~{fragments :: customerNav}"></header>
+<main>
+    <h1>Available cars</h1>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="filters">
+        <a class="chip" th:classappend="${selectedShowroomId == null} ? 'active'" th:href="@{/}">All showrooms</a>
+        <a class="chip" th:each="s : ${showrooms}"
+           th:classappend="${selectedShowroomId == s.id} ? 'active'"
+           th:href="@{/(showroomId=${s.id})}" th:text="${s.name}">Showroom</a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(cars)}">No cars available right now.</p>
+
+    <div class="grid">
+        <div class="card" th:each="car : ${cars}">
+            <h3 th:text="${car.brand + ' ' + car.model}">BMW X5</h3>
+            <div class="meta">
+                <span th:text="${car.releaseYear}">2023</span> ·
+                <span th:text="${car.horsepower} + ' hp'">340 hp</span>
+            </div>
+            <div class="meta" th:text="'📍 ' + ${car.showroomName}">Showroom</div>
+            <div class="price" th:text="'$' + ${#numbers.formatInteger(car.price, 1, 'COMMA')}">$65,000</div>
+            <a class="btn" th:href="@{/cars/{id}(id=${car.id})}">Details & test drive</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Drivers')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main>
+    <h1>Drivers</h1>
+    <p class="meta">Drivers are created automatically when a customer books a test drive.</p>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>#</th><th>Full name</th><th>Phone</th><th>License</th><th>Actions</th></tr>
+            <tr th:each="d : ${drivers}">
+                <td th:text="${d.id}">1</td>
+                <td th:text="${d.fullName}">Timur</td>
+                <td th:text="${d.phone}">+996...</td>
+                <td th:text="${d.licenseNumber}">KG123</td>
+                <td>
+                    <form th:action="@{/admin/drivers/{id}/delete(id=${d.id})}" method="post"
+                          onsubmit="return confirm('Delete this driver and all their test drives?')">
+                        <button class="btn small danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

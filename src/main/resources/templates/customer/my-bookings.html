@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My bookings')}"></head>
+<body>
+<header th:replace="~{fragments :: customerNav}"></header>
+<main>
+    <h1>My test drives</h1>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <form class="form" th:action="@{/my-bookings}" method="get" style="margin-bottom:20px">
+        <label for="phone">Enter your phone number</label>
+        <input id="phone" name="phone" th:value="${phone}" placeholder="+996555111222">
+        <p><button class="btn" type="submit">Show my bookings</button></p>
+    </form>
+
+    <div th:if="${bookings != null}">
+        <p th:if="${#lists.isEmpty(bookings)}">No bookings found for this phone.</p>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table>
+                <tr><th>#</th><th>Car</th><th>Date</th><th>Status</th><th></th></tr>
+                <tr th:each="b : ${bookings}">
+                    <td th:text="${b.id}">1</td>
+                    <td th:text="${b.carTitle}">BMW X5</td>
+                    <td th:text="${b.driveDate}">2026-12-25</td>
+                    <td><span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(b.status)}"
+                              th:text="${b.status}">PENDING</span></td>
+                    <td>
+                        <form th:if="${b.status.name() == 'PENDING' or b.status.name() == 'APPROVED'}"
+                              th:action="@{/my-bookings/{id}/cancel(id=${b.id})}" method="post">
+                            <input type="hidden" name="phone" th:value="${phone}">
+                            <button class="btn small danger" type="submit">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

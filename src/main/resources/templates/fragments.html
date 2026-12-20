@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Common <head> -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Car Showroom'">Car Showroom</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- Customer navigation -->
+<header th:fragment="customerNav" class="topbar">
+    <a class="logo" th:href="@{/}">🚗 Car Showroom</a>
+    <nav>
+        <a th:href="@{/}">Catalog</a>
+        <a th:href="@{/my-bookings}">My bookings</a>
+        <a class="muted" th:href="@{/admin}">Admin panel →</a>
+    </nav>
+</header>
+
+<!-- Admin navigation -->
+<header th:fragment="adminNav" class="topbar admin">
+    <a class="logo" th:href="@{/admin}">⚙ Admin panel</a>
+    <nav>
+        <a th:href="@{/admin/test-drives}">Test drives</a>
+        <a th:href="@{/admin/cars}">Cars</a>
+        <a th:href="@{/admin/showrooms}">Showrooms</a>
+        <a th:href="@{/admin/drivers}">Drivers</a>
+        <a class="muted" th:href="@{/}">← Customer site</a>
+    </nav>
+</header>
+
+<!-- Success / error messages -->
+<div th:fragment="alerts">
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>

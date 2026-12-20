@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Cars')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main>
+    <div class="head-row">
+        <h1>Cars</h1>
+        <a class="btn" th:href="@{/admin/cars/new}">+ Add car</a>
+    </div>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>#</th><th>Car</th><th>Price</th><th>HP</th><th>Showroom</th><th>Available</th><th>Actions</th></tr>
+            <tr th:each="car : ${cars}">
+                <td th:text="${car.id}">1</td>
+                <td th:text="${car.title}">BMW X5 (2023)</td>
+                <td th:text="'$' + ${#numbers.formatInteger(car.price, 1, 'COMMA')}">$65,000</td>
+                <td th:text="${car.horsepower}">340</td>
+                <td th:text="${car.showroomName}">Premium Motors</td>
+                <td>
+                    <span class="badge badge-yes" th:if="${car.available}">Yes</span>
+                    <span class="badge badge-no" th:unless="${car.available}">No</span>
+                </td>
+                <td class="actions">
+                    <a class="btn small secondary" th:href="@{/admin/cars/{id}/edit(id=${car.id})}">Edit</a>
+                    <form th:action="@{/admin/cars/{id}/toggle(id=${car.id})}" method="post">
+                        <button class="btn small secondary" type="submit"
+                                th:text="${car.available} ? 'Hide' : 'Show'">Hide</button>
+                    </form>
+                    <form th:action="@{/admin/cars/{id}/delete(id=${car.id})}" method="post"
+                          onsubmit="return confirm('Delete this car and its test drives?')">
+                        <button class="btn small danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

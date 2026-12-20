@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main>
+    <h1>Dashboard</h1>
+    <div class="stats">
+        <a class="stat" th:href="@{/admin/test-drives}"><b th:text="${pendingCount}">0</b>Pending test drives</a>
+        <a class="stat" th:href="@{/admin/cars}"><b th:text="${carCount}">0</b>Cars</a>
+        <a class="stat" th:href="@{/admin/showrooms}"><b th:text="${showroomCount}">0</b>Showrooms</a>
+        <a class="stat" th:href="@{/admin/drivers}"><b th:text="${driverCount}">0</b>Drivers</a>
+    </div>
+</main>
+</body>
+</html>

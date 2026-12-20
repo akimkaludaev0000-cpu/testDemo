@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${car.brand + ' ' + car.model})}"></head>
+<body>
+<header th:replace="~{fragments :: customerNav}"></header>
+<main>
+    <p><a th:href="@{/}">← Back to catalog</a></p>
+    <div th:replace="~{fragments :: alerts}"></div>
+
+    <div class="two-col">
+        <div class="card">
+            <h1 th:text="${car.title}">BMW X5 (2023)</h1>
+            <div class="price" th:text="'$' + ${#numbers.formatInteger(car.price, 1, 'COMMA')}">$65,000</div>
+            <p><b>Horsepower:</b> <span th:text="${car.horsepower}">340</span></p>
+            <p><b>Showroom:</b> <span th:text="${car.showroomName}">Premium Motors</span></p>
+            <p><b>Status:</b>
+                <span class="badge badge-yes" th:if="${car.available}">Available</span>
+                <span class="badge badge-no" th:unless="${car.available}">Not available</span>
+            </p>
+        </div>
+
+        <form class="form" th:if="${car.available}" th:object="${bookingForm}"
+              th:action="@{/cars/{id}/book(id=${car.id})}" method="post">
+            <h2 style="margin-top:0">Book a test drive</h2>
+
+            <label for="fullName">Full name</label>
+            <input id="fullName" th:field="*{fullName}" placeholder="Timur Asanov">
+            <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+
+            <label for="phone">Phone</label>
+            <input id="phone" th:field="*{phone}" placeholder="+996555123456">
+            <div class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+
+            <label for="licenseNumber">Driver license number</label>
+            <input id="licenseNumber" th:field="*{licenseNumber}" placeholder="KG1234567">
+            <div class="field-error" th:if="${#fields.hasErrors('licenseNumber')}" th:errors="*{licenseNumber}"></div>
+
+            <label for="driveDate">Date</label>
+            <input id="driveDate" type="date" th:field="*{driveDate}">
+            <div class="field-error" th:if="${#fields.hasErrors('driveDate')}" th:errors="*{driveDate}"></div>
+
+            <p><button class="btn" type="submit">Book test drive</button></p>
+        </form>
+    </div>
+</main>
+</body>
+</html>
